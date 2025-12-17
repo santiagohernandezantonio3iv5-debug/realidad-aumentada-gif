@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>AR con GIF animado</title>
+
+  <!-- A-Frame -->
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+
+  <!-- AR.js -->
+  <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js/aframe/build/aframe-ar.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body>
+
+  <a-scene
+    embedded
+    arjs="sourceType: webcam; debugUIEnabled: false;"
+  >
+
+    <!-- MARCADOR -->
+    <a-marker preset="hiro">
+
+      <!-- PLANO CON GIF ANIMADO -->
+      <a-plane
+        position="0 0.8 0"
+        rotation="-90 0 0"
+        width="1.5"
+        height="1"
+        material="src: url(gif/animacion.gif); transparent: true;">
+      </a-plane>
+
+    </a-marker>
+
+    <!-- CAMARA -->
+    <a-entity camera></a-entity>
+
+  </a-scene>
+
+</body>
+</html>
